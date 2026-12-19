@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe3">
+  <title>一日长安 · 初入长安</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./chapter.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <button class="brand" id="home-button" type="button" aria-label="一日长安，返回封面">
+      <span class="seal" aria-hidden="true">安</span>
+      <span>一日长安</span>
+    </button>
+    <span class="build-label">第一章内部样板</span>
+  </header>
+
+  <main>
+    <section class="cover panel" id="home" aria-labelledby="home-title">
+      <div class="cover-copy">
+        <p class="eyebrow">第一章</p>
+        <h1 id="home-title" tabindex="-1">初入长安</h1>
+        <p id="opening-line"></p>
+        <button id="start-button" class="primary" type="button">开始游览</button>
+        <p id="resume-note" class="muted small" hidden></p>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="roof roof-upper"></span>
+        <span class="roof roof-lower"></span>
+        <span class="gate"></span>
+      </div>
+    </section>
+
+    <section class="story panel" id="intro" aria-labelledby="intro-title" hidden>
+      <p class="eyebrow" id="dialogue-step"></p>
+      <h1 id="intro-title" tabindex="-1">入城赴约</h1>
+      <div class="dialogue" aria-live="polite">
+        <p class="speaker" id="speaker"></p>
+        <p class="story-line" id="story-line"></p>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="previous-line" type="button">上一句</button>
+        <button class="primary" id="next-line" type="button">下一句</button>
+      </div>
+    </section>
+
+    <section id="map" aria-labelledby="map-title" hidden>
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">探访地标</p>
+          <h1 id="map-title" tabindex="-1">初入长安</h1>
+        </div>
+        <output id="progress" aria-live="polite"></output>
+      </div>
+      <div class="map-layout">
+        <div class="map-board" id="map-board" role="group" aria-label="首章示意地图">
+          <div class="map-blocks" aria-hidden="true"></div>
+          <img id="map-image" alt="" hidden>
+          <span class="map-caption" id="map-caption" aria-hidden="true">示意地图</span>
+        </div>
+        <div class="map-detail panel">
+          <div class="landmark-description" aria-live="polite">
+            <p class="eyebrow" id="landmark-name">地标札记</p>
+            <p id="landmark-text">点地图上的地标，看看沿途有什么。</p>
+          </div>
+          <div class="actions">
+            <button class="secondary" id="hint-button" type="button">提示</button>
+            <button class="secondary" id="skip-button" type="button" hidden>略过本章</button>
+            <button class="primary" id="finish-button" type="button" hidden>查看知识卡</button>
+          </div>
+          <p id="map-hint" class="muted small" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story panel" id="summary" aria-labelledby="summary-title" hidden>
+      <p class="eyebrow">第一章游记</p>
+      <h1 id="summary-title" tabindex="-1">初入长安</h1>
+      <p id="journal-entry"></p>
+      <section class="knowledge" aria-labelledby="knowledge-title">
+        <h2 id="knowledge-title"></h2>
+        <p id="knowledge-text"></p>
+        <p id="knowledge-source" class="muted small"></p>
+      </section>
+      <div class="actions">
+        <button class="primary" id="replay-button" type="button">重玩本章</button>
+        <button class="secondary" id="return-button" type="button">返回封面</button>
+      </div>
+    </section>
+    <p class="notice small" id="storage-note" role="status" hidden>当前浏览器无法保存进度，关闭页面后需重新游玩。</p>
+  </main>
+</body>
+</html>
