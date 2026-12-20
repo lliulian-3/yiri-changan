@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #fbf1dd;
   --ink: #39291f;
   --muted: #705b4a;
@@ -233,7 +233,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
   box-shadow: inset 0 0 0 4px #fff3d4, inset 0 0 0 5px #ad7545;
 }
 .is-letter .stage-figure { border-radius: 50%; overflow: hidden; filter: sepia(.35); }
-.is-letter img { width: 120%; max-width: none; margin: 4% -10% -24%; }
+.is-letter img { position: absolute; top: -5%; left: -27.5%; width: 155%; height: auto; max-width: none; }
 .letter-seal {
   position: absolute;
   right: 0;
@@ -368,7 +368,7 @@ main > section { width: 100%; max-width: 39rem; margin-inline: auto; }
 .point-detail h2 { color: var(--red); }
 .point-detail button { background: none; border: none; padding: .35rem 0; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: .24rem; }
 .map-note { margin-top: .65rem; }
-.map-board { width: 93%; position: relative; box-shadow: 0 10px 28px #3b200954; }
+.map-board { width: 93%; position: relative; background: var(--paper); box-shadow: 0 10px 28px #3b200954; }
 .map-image { width: 100%; height: 100%; }
 .marker {
   position: absolute;
@@ -432,7 +432,7 @@ dialog::backdrop { background: #291a1490; }
   [data-screen="home"] #scenery { height: max(18rem, 65svh); }
   [data-screen="home"] #backdrop { object-position: 50% 43%; }
   [data-screen="home"] #scenery::after { height: 19%; }
-  [data-screen="intro"] #scenery { height: clamp(14rem, min(49svh, 110vw, 100svh - 23rem), 40rem); }
+  [data-screen="intro"] #scenery { height: clamp(12rem, min(46svh, 90vw, 100svh - 26rem), 36rem); }
   [data-screen="intro"] .lantern-row { top: max(3.55rem, 16%); }
   [data-screen="summary"] #scenery { height: clamp(14rem, 33svh, 24rem); }
   [data-screen="records"] #scenery, [data-screen="journal"] #scenery { height: 10rem; }
@@ -447,7 +447,7 @@ dialog::backdrop { background: #291a1490; }
   #props > .vessel-image { width: min(52%, 36svh); }
   .market-goods { width: min(90%, 66svh); }
   .lantern-row { width: min(100%, 78svh); }
-  main { min-height: 0; margin: 0; padding: .85rem var(--gutter) max(1.6rem, env(safe-area-inset-bottom)); }
+  main { min-height: 0; margin: 0; padding: .85rem var(--gutter) calc(1.6rem + env(safe-area-inset-bottom)); }
   [data-screen="home"] main { min-height: 35svh; padding-top: .5rem; }
   .cover-copy { gap: .88rem; }
   #home-title { font-size: clamp(2.9rem, 13.8vw, 5rem); }
@@ -473,6 +473,10 @@ dialog::backdrop { background: #291a1490; }
   .cover .actions { gap: .5rem; }
   #start-button { padding-inline: .78rem; gap: .65rem; }
   .palette button::before { display: none; }
+}
+@media (max-width: 23rem) and (max-height: 39rem) {
+  [data-screen="intro"] #scenery { height: 11rem; }
+  .story-line { min-height: 2.8em; }
 }
 @media (max-height: 33rem) and (orientation: landscape) {
   :root { --gutter: 1rem; }

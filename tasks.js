@@ -14,7 +14,7 @@ function gameButton(label, action, className = "secondary") {
 
 function propImage(id, alt = "") {
   const image = element("img");
-  image.src = "./assets/" + id + ".png";
+  image.src = "./assets/" + id + ".webp";
   image.alt = alt;
   image.draggable = false;
   return image;
@@ -214,6 +214,7 @@ function renderMapTask(parent, chapter, run, update) {
   board.style.aspectRatio = artwork.map.width + " / " + artwork.map.height;
   const image = element("img", "map-image");
   image.alt = "";
+  image.fetchPriority = "high";
   image.src = artwork.map.src;
   board.append(image);
 

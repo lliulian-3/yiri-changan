@@ -453,7 +453,9 @@ for (const button of document.querySelectorAll("[data-exit-replay]")) {
 
 let muted = readLocal(soundKey) === "true";
 let audioStarted = false;
-const music = new Audio(artwork.music);
+const music = new Audio();
+music.preload = "none";
+music.src = artwork.music;
 const clickSound = new Audio(artwork.click);
 const doneSound = new Audio(artwork.done);
 music.loop = true;
@@ -505,7 +507,18 @@ window.addEventListener("pageshow", playMusic);
 window.addEventListener("pagehide", clearExportPreview);
 
 if (location.protocol !== "file:" && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("离线资源加载失败", error));
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  if (hadController) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      window.location.reload();
+    }, { once: true });
+  }
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => registration.active?.postMessage({ type: "CACHE_MEDIA" }))
+      .catch((error) => console.warn("离线资源加载失败", error));
+  }, { once: true });
 }
 let installPrompt;
 window.addEventListener("beforeinstallprompt", (event) => {

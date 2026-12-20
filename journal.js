@@ -75,7 +75,7 @@ async function exportArtwork(palette) {
     });
   }
   const files = ["cover_bg_01.webp"];
-  if (palette) files.push(palette.asset_id + ".png");
+  if (palette) files.push(palette.asset_id + (local ? ".png" : ".webp"));
   return Promise.all(files.map(async (file) => {
     const image = element("img");
     image.src = local ? window.journalImages[file] : "./assets/" + file;
