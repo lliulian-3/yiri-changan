@@ -2,43 +2,59 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5efe3">
-  <title>一日长安 · 初入长安</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8edd7">
+  <title>一日长安 · 上元之约</title>
+  <link rel="icon" href="./assets/icon_192.png">
+  <link rel="apple-touch-icon" href="./assets/icon_192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" as="image" href="./assets/cover_bg_01.webp">
   <link rel="stylesheet" href="./style.css">
+  <script defer src="./interactions.js"></script>
   <script defer src="./chapter.js"></script>
+  <script defer src="./tasks.js"></script>
+  <script defer src="./journal.js"></script>
   <script defer src="./app.js"></script>
 </head>
-<body>
+<body data-screen="home">
   <header class="masthead">
     <button class="brand" id="home-button" type="button" aria-label="一日长安，返回封面">
-      <span class="seal" aria-hidden="true">安</span>
-      <span>一日长安</span>
+      <span class="seal" aria-hidden="true">安</span><span>一日长安</span>
     </button>
-    <span class="build-label">第一章内部样板</span>
+    <div class="header-actions">
+      <button id="install" type="button" hidden>安装应用</button>
+      <button id="sound" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">静音</span>
+      </button>
+    </div>
   </header>
-
+  <div id="scenery" data-scene="cover">
+    <img id="backdrop" src="./assets/cover_bg_01.webp" alt="" fetchpriority="high">
+    <div id="props"></div>
+    <div id="dialogue-stage" hidden aria-hidden="true"></div>
+  </div>
   <main>
-    <section class="cover panel" id="home" aria-labelledby="home-title">
+    <section class="cover" id="home" aria-labelledby="home-title">
       <div class="cover-copy">
-        <p class="eyebrow">第一章</p>
-        <h1 id="home-title" tabindex="-1">初入长安</h1>
-        <p id="opening-line"></p>
-        <button id="start-button" class="primary" type="button">开始游览</button>
+        <p class="period">唐 · 九世纪前期</p>
+        <h1 id="home-title" tabindex="-1">一日长安</h1>
+        <p class="invitation">一封来信，约你共赏上元灯火。</p>
+        <div class="actions">
+          <button id="start-button" class="primary" type="button">展开来信</button>
+          <button id="recall-button" class="secondary" type="button" hidden>章节回顾</button>
+        </div>
         <p id="resume-note" class="muted small" hidden></p>
       </div>
-      <div class="cover-art" aria-hidden="true">
-        <span class="sun"></span>
-        <span class="roof roof-upper"></span>
-        <span class="roof roof-lower"></span>
-        <span class="gate"></span>
-      </div>
     </section>
-
     <section class="story panel" id="intro" aria-labelledby="intro-title" hidden>
-      <p class="eyebrow" id="dialogue-step"></p>
-      <h1 id="intro-title" tabindex="-1">入城赴约</h1>
-      <div class="dialogue" aria-live="polite">
+      <div class="chapter-head">
+        <p class="eyebrow" id="dialogue-step"></p>
+        <span id="dialogue-count"></span>
+      </div>
+      <h1 id="intro-title" tabindex="-1"></h1>
+      <p id="scene" class="muted"></p>
+      <div class="dialogue" id="conversation" aria-live="polite" aria-atomic="true">
         <p class="speaker" id="speaker"></p>
         <p class="story-line" id="story-line"></p>
       </div>
@@ -46,52 +62,76 @@
         <button class="secondary" id="previous-line" type="button">上一句</button>
         <button class="primary" id="next-line" type="button">下一句</button>
       </div>
+      <button id="leave-ending" type="button" hidden>直接看小结</button>
+      <button class="secondary" data-exit-replay type="button" hidden>退出重玩</button>
     </section>
-
-    <section id="map" aria-labelledby="map-title" hidden>
+    <section id="task" aria-labelledby="task-title" hidden>
       <div class="map-heading">
-        <div>
-          <p class="eyebrow">探访地标</p>
-          <h1 id="map-title" tabindex="-1">初入长安</h1>
-        </div>
+        <div><p class="eyebrow" id="task-label"></p><h1 id="task-title" tabindex="-1"></h1></div>
         <output id="progress" aria-live="polite"></output>
       </div>
-      <div class="map-layout">
-        <div class="map-board" id="map-board" role="group" aria-label="首章示意地图">
-          <div class="map-blocks" aria-hidden="true"></div>
-          <img id="map-image" alt="" hidden>
-          <span class="map-caption" id="map-caption" aria-hidden="true">示意地图</span>
-        </div>
-        <div class="map-detail panel">
-          <div class="landmark-description" aria-live="polite">
-            <p class="eyebrow" id="landmark-name">地标札记</p>
-            <p id="landmark-text">点地图上的地标，看看沿途有什么。</p>
-          </div>
-          <div class="actions">
-            <button class="secondary" id="hint-button" type="button">提示</button>
-            <button class="secondary" id="skip-button" type="button" hidden>略过本章</button>
-            <button class="primary" id="finish-button" type="button" hidden>查看知识卡</button>
-          </div>
-          <p id="map-hint" class="muted small" role="status" hidden></p>
+      <p id="task-intro"></p>
+      <div id="task-content"></div>
+      <div class="task-controls panel">
+        <p id="feedback" role="status" hidden></p>
+        <p id="task-hint" class="muted" role="status" hidden></p>
+        <div class="actions">
+          <button class="secondary" id="hint-button" type="button">提示</button>
+          <button class="secondary" id="skip-button" type="button" hidden>略过本章</button>
+          <button class="secondary" data-exit-replay type="button" hidden>退出重玩</button>
+          <button class="primary" id="finish-button" type="button" hidden></button>
         </div>
       </div>
     </section>
-
     <section class="story panel" id="summary" aria-labelledby="summary-title" hidden>
-      <p class="eyebrow">第一章游记</p>
-      <h1 id="summary-title" tabindex="-1">初入长安</h1>
+      <p class="eyebrow" id="summary-label"></p>
+      <h1 id="summary-title" tabindex="-1"></h1>
+      <div id="ending-recap" hidden>
+        <button id="replay-ending" class="secondary" type="button">重看灯下对白</button>
+        <details id="ending-text">
+          <summary>查看对白全文</summary>
+          <div id="summary-ending" class="ending-chat" hidden></div>
+        </details>
+      </div>
       <p id="journal-entry"></p>
+      <p id="summary-transition" class="muted" hidden></p>
+      <div id="summary-extra"></div>
       <section class="knowledge" aria-labelledby="knowledge-title">
         <h2 id="knowledge-title"></h2>
         <p id="knowledge-text"></p>
-        <p id="knowledge-source" class="muted small"></p>
+        <details id="knowledge-sources"><summary>查看出处</summary><ul id="knowledge-source" class="muted small"></ul></details>
       </section>
       <div class="actions">
-        <button class="primary" id="replay-button" type="button">重玩本章</button>
-        <button class="secondary" id="return-button" type="button">返回封面</button>
+        <button class="primary" id="next-chapter" type="button" hidden></button>
+        <button class="secondary" id="replay-button" type="button">重玩本章</button>
+        <button class="secondary" id="back-to-records" type="button">章节回顾</button>
       </div>
     </section>
-    <p class="notice small" id="storage-note" role="status" hidden>当前浏览器无法保存进度，关闭页面后需重新游玩。</p>
+    <section class="story panel" id="records" aria-labelledby="records-title" hidden>
+      <h1 id="records-title" tabindex="-1">章节回顾</h1>
+      <div id="record-list" class="record-list"></div>
+      <button class="primary" id="records-journal" type="button" hidden>展开长安游记</button>
+    </section>
+    <section class="story panel" id="journal" aria-labelledby="journal-title" hidden>
+      <h1 id="journal-title" tabindex="-1">长安游记</h1>
+      <p class="muted small">游学者与阿砚的上元之约为虚构。城图仅示方位，三套器物配色均为创作。</p>
+      <ol id="journal-list" class="journal-list"></ol>
+      <div class="actions">
+        <button class="primary" id="save-journal" type="button">保存游记</button>
+        <button class="secondary" id="back-from-journal" type="button">章节回顾</button>
+      </div>
+      <p id="export-status" class="small muted" role="status" hidden></p>
+      <img id="export-preview" alt="长安游记长图，可长按保存" hidden>
+    </section>
+    <p class="notice small" id="storage-note" role="status" hidden>当前浏览器无法保存进度，请在本次访问中完成。</p>
   </main>
+  <dialog id="skip-dialog" aria-labelledby="skip-title">
+    <h2 id="skip-title">略过本章？</h2>
+    <p id="skip-description"></p>
+    <form class="actions" method="dialog">
+      <button class="secondary" value="cancel" autofocus>继续试试</button>
+      <button class="primary" value="confirm">确认略过</button>
+    </form>
+  </dialog>
 </body>
 </html>
