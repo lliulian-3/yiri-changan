@@ -385,7 +385,7 @@ function renderPaletteTask(parent, chapter, run, update) {
     run.ready = true;
     run.feedback = "";
     update(id);
-  }, [game.preview_id]);
+  }, run.ready ? [game.preview_id] : []);
   panel.append(element("p", "", object_name + " · " + palette.name + "。 " + palette.description));
   panel.append(element("p", "muted small palette-status",
     run.ready ? "已选 · " + palette.name : "预览 · " + palette.name));
