@@ -269,7 +269,9 @@ main > section { width: 100%; max-width: 39rem; margin-inline: auto; }
 .period::before, .period::after { content: ""; width: 4rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .period::after { rotate: 180deg; }
 #home-title { font-size: clamp(3.65rem, 7.25vw, 7rem); letter-spacing: .09em; padding-left: .09em; color: #482818; }
+.cover-subtitle { margin-top: -.9rem; color: var(--red); font: 600 clamp(1.15rem, 1.7vw, 1.45rem) var(--serif); letter-spacing: .28em; }
 .invitation { font: 500 clamp(1.05rem, 1.5vw, 1.4rem)/1.7 var(--serif); letter-spacing: .1em; color: #65402a; }
+.cover-promise { margin-top: -.75rem; color: var(--muted); font-size: .93rem; text-align: center; }
 .cover .actions { margin-top: 1rem; justify-content: center; }
 #start-button {
   display: flex;
@@ -289,6 +291,9 @@ main > section { width: 100%; max-width: 39rem; margin-inline: auto; }
   rotate: 45deg;
 }
 #recall-button { min-height: 3.65rem; }
+.work-note { width: 100%; max-width: 38rem; text-align: left; }
+.work-note summary { font-size: .92rem; }
+.work-note > p { padding: .35rem 0 .7rem; color: var(--muted); font-size: .9rem; }
 .chapter-head, .map-heading { justify-content: space-between; gap: .5rem; }
 .dialogue {
   --bubble: #fff9eb;
@@ -364,6 +369,8 @@ main > section { width: 100%; max-width: 39rem; margin-inline: auto; }
 .palette button::before { display: inline-block; content: ""; width: .8em; height: .8em; background: #266752; border: 1px solid #fff9e690; border-radius: 50%; margin-right: .4em; }
 .palette button:nth-child(2)::before { background: #d18c25; }
 .palette button:nth-child(3)::before { background: #4d6a8d; }
+.palette button[aria-pressed="true"]::after { content: " ✓"; }
+.palette-status { color: var(--green); font-weight: 650; }
 .point-detail { gap: .4rem; justify-items: start; }
 .point-detail h2 { color: var(--red); }
 .point-detail button { background: none; border: none; padding: .35rem 0; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: .24rem; }
@@ -449,13 +456,15 @@ dialog::backdrop { background: #291a1490; }
   .lantern-row { width: min(100%, 78svh); }
   main { min-height: 0; margin: 0; padding: .85rem var(--gutter) calc(1.6rem + env(safe-area-inset-bottom)); }
   [data-screen="home"] main { min-height: 35svh; padding-top: .5rem; }
-  .cover-copy { gap: .88rem; }
+  .cover-copy { gap: .68rem; }
   #home-title { font-size: clamp(2.9rem, 13.8vw, 5rem); }
+  .cover-subtitle { margin-top: -.45rem; }
   .period { font-size: .88rem; }
   .invitation { letter-spacing: .05em; font-size: 1.06rem; }
   .cover .actions { margin-top: .4rem; }
   #start-button, #recall-button { min-height: 3.2rem; }
   #start-button { font-size: 1.12rem; padding-inline: 1.25rem; gap: 1rem; }
+  .cover-promise { max-width: 20rem; margin-top: -.4rem; font-size: .88rem; }
   .story, #task, .game-panel, .map-detail, .task-controls { gap: .8rem; }
   .dialogue { margin: .4rem 0 .15rem; padding: .7rem .95rem .8rem; }
   .story-line { font-size: 1.16rem; line-height: 1.65; min-height: 3.3em; }
@@ -477,6 +486,13 @@ dialog::backdrop { background: #291a1490; }
 @media (max-width: 23rem) and (max-height: 39rem) {
   [data-screen="intro"] #scenery { height: 11rem; }
   .story-line { min-height: 2.8em; }
+}
+@media (max-width: 30rem) and (max-height: 42rem) {
+  [data-screen="home"] #scenery { height: clamp(12rem, 48svh, 18.5rem); }
+  [data-screen="home"] main { padding-top: .25rem; }
+  [data-screen="home"] .cover-copy { gap: .48rem; }
+  [data-screen="home"] .cover-promise { font-size: .82rem; }
+  [data-screen="home"] #start-button { min-height: 2.9rem; }
 }
 @media (max-height: 33rem) and (orientation: landscape) {
   :root { --gutter: 1rem; }

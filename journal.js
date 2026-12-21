@@ -13,14 +13,7 @@ function savedPalette() {
 }
 
 function summarize(id, record) {
-  if (record.status === "skipped") return "略过";
-  const chapter = chapters[id];
-  if (id === "ch01") {
-    const place = getLandmark(record.first_landmark_id);
-    return place ? chapter.journal.replace("{首个地标}", () => place.name) : "已游览城图。";
-  }
-  if (id === "ch05") return getPalette(record.selected_palette_id)?.journal || "已完成试色。";
-  return chapter.journal;
+  return chapterEntry(id, record);
 }
 
 function journalEntries() {
@@ -34,6 +27,18 @@ function vesselImage(palette) {
   const img = propImage(palette.asset_id, "双系罐画样 · " + palette.name);
   img.className = "vessel-image";
   return img;
+}
+
+function chapterEntry(id, record = state.records[id]) {
+  const chapter = chapters[id];
+  if (!record) return "尚未游历";
+  if (record.status === "skipped") return "本章暂时略过，可在章节回顾中补完。";
+  if (id === "ch01") {
+    const place = getLandmark(record.first_landmark_id);
+    return place ? chapter.journal.replace("{首个地标}", () => place.name) : "已游览城图。";
+  }
+  if (id === "ch05") return getPalette(record.selected_palette_id)?.journal || "已完成试色。";
+  return chapter.journal;
 }
 
 function clearExportPreview() {
@@ -101,7 +106,7 @@ async function makeJournalImage(entries, palette) {
     return { title, lines, height, hasVessel };
   });
   canvas.width = width;
-  canvas.height = 485 + rows.reduce((height, row) => height + row.height, 0);
+  canvas.height = 507 + rows.reduce((height, row) => height + row.height, 0);
   context.fillStyle = "#fbf1dd";
   context.fillRect(0, 0, width, canvas.height);
   if (location.protocol === "file:") context.drawImage(cover, 0, 0, width, 330);
@@ -119,7 +124,9 @@ async function makeJournalImage(entries, palette) {
   context.textAlign = "right";
   context.fillText("一日长安 · 上元之约", width - margin, 380);
   context.textAlign = "left";
-  let y = 425;
+  context.font = '20px "Microsoft YaHei", "PingFang SC", sans-serif';
+  context.fillText("人物与对白为虚构故事，史实说明附出处。器物配色为创意方案。", margin, 412);
+  let y = 447;
   for (const { title, lines, height, hasVessel } of rows) {
     context.fillStyle = "#c59961";
     context.fillRect(margin, y, width - 2 * margin, 2);

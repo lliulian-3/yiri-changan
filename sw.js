@@ -1,5 +1,5 @@
 const cachePrefix = "yiri-changan-" + self.registration.scope + "-";
-const cacheName = cachePrefix + "v03-5";
+const cacheName = cachePrefix + "v03-6";
 const shellFiles = [
   "./index.html", "./style.css", "./interactions.js", "./chapter.js",
   "./tasks.js", "./journal.js", "./app.js", "./manifest.webmanifest",

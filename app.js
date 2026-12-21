@@ -147,13 +147,18 @@ function show(screen, focus = true) {
 
 function renderHome() {
   const run = running();
-  $("start-button").textContent = run ? state.replay ? "继续重玩" : "继续游历" : "展开来信";
+  const showJournal = !state.replay && allRecorded()
+    && (!state.run || state.run.stage === "journal");
+  $("start-button").textContent = showJournal ? "查看我的游记"
+    : run ? state.replay ? "继续重玩" : "继续游历" : "展开来信";
   $("recall-button").hidden = Object.keys(state.records).length === 0;
-  $("resume-note").hidden = !run;
-  if (run) {
-    $("resume-note").textContent = run.stage === "journal" ? "六章游记已记录"
-      : "当前进度 · " + chapters[run.id].title;
-  }
+  $("resume-note").hidden = showJournal || !run;
+  if (showJournal) return;
+  if (!run) return;
+  const index = interactionRules.findIndex(({ chapter_id }) => chapter_id === run.id) + 1;
+  const activity = state.replay ? "重玩中" : "游历中";
+  $("resume-note").textContent = run.stage === "journal" ? "六章游记已记录"
+    : activity + " · 第 " + index + "/6 章 · " + chapters[run.id].title;
 }
 
 function renderDialogue() {
@@ -218,10 +223,13 @@ function renderTask(focusChoice) {
   $("feedback").textContent = run.feedback;
   $("feedback").hidden = !run.feedback;
   $("task-hint").textContent = chapter.hint;
-  $("task-hint").hidden = !run.hint;
-  $("skip-button").hidden = !run.hint;
+  const isPalette = chapter.type === "palette";
+  $("hint-button").hidden = run.ready || isPalette;
+  $("task-hint").hidden = isPalette || !run.hint || run.ready;
+  $("skip-button").hidden = isPalette || !run.hint || run.ready;
   $("finish-button").textContent = chapter.finish;
   $("finish-button").hidden = !run.ready && chapter.type !== "palette";
+  $("finish-button").disabled = isPalette && !run.ready;
   if (focusChoice === "finish") $("finish-button").focus({ preventScroll: true });
   else {
     keepFocus(parent, focusChoice);
@@ -231,6 +239,10 @@ function renderTask(focusChoice) {
 
 function finish(status) {
   const run = running();
+  if (status === "skipped" && run.ready) {
+    renderTask();
+    return;
+  }
   const replay = Boolean(state.replay);
   if (status === "skipped" && replay) {
     leaveReplay();
@@ -240,7 +252,7 @@ function finish(status) {
   if (status === "completed") {
     playEffect(doneSound);
     if (run.id === "ch01") record.first_landmark_id = run.game.first_landmark_id;
-    if (run.id === "ch05") record.selected_palette_id = run.game.selected_palette_id;
+    if (run.id === "ch05") record.selected_palette_id = run.game.preview_id;
   }
   state.records[run.id] = record;
   if (replay) state.replay = null;
@@ -376,6 +388,12 @@ function renderJournal() {
 }
 
 $("start-button").addEventListener("click", () => {
+  if (!state.replay && allRecorded() && (!state.run || state.run.stage === "journal")) {
+    if (state.run) state.run.stage = "journal";
+    save();
+    show("journal");
+    return;
+  }
   if (!state.run) state.run = newRun(firstChapter);
   reviewId = "";
   save();
@@ -428,6 +446,10 @@ $("hint-button").addEventListener("click", () => {
 
 const skipDialog = $("skip-dialog");
 $("skip-button").addEventListener("click", () => {
+  if (running().ready) {
+    renderTask();
+    return;
+  }
   skipDialog.returnValue = "";
   $("skip-description").textContent = state.replay
     ? "这次重玩会结束，原来的章节记录会保留。"
@@ -435,7 +457,8 @@ $("skip-button").addEventListener("click", () => {
   skipDialog.showModal();
 });
 skipDialog.addEventListener("close", () => {
-  if (skipDialog.returnValue === "confirm") finish("skipped");
+  if (skipDialog.returnValue === "confirm" && !running().ready) finish("skipped");
+  else if (running().ready) renderTask();
 });
 $("finish-button").addEventListener("click", () => {
   const run = running();

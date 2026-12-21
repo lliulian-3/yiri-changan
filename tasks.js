@@ -381,15 +381,20 @@ function renderPaletteTask(parent, chapter, run, update) {
   $("props").append(vesselImage(palette));
   gameChoices(panel, palettes.map(({ id, name }) => ({ id, label: name })), (id) => {
     game.preview_id = id;
-    game.selected_palette_id = id;
+    game.selected_palette_id = "";
     run.ready = true;
     run.feedback = "";
     update(id);
-  }, [game.selected_palette_id]);
+  }, [game.preview_id]);
   panel.append(element("p", "", object_name + " · " + palette.name + "。 " + palette.description));
+  panel.append(element("p", "muted small palette-status",
+    run.ready ? "已选 · " + palette.name : "预览 · " + palette.name));
+  if (!run.ready) {
+    panel.append(element("p", "small muted", "先点一种配色，再收入游记。"));
+  }
   panel.append(element("p", "small muted", art_note));
   parent.append(panel);
-  return game.selected_palette_id ? "已选 " + palette.name : "待选择";
+  return run.ready ? "已选 " + palette.name : "待选择";
 }
 
 function renderLampsTask(parent, chapter, run, update) {
